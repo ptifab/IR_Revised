@@ -83,7 +83,7 @@
 
 ///////
 
-@9000 = ~This component may only be installed on BG2:ToB, BGT, Tutu, BG:EE, or BG2:EE.~
+@9000 = ~This component may only be installed on BG2:ToB, BGT, Tutu, BG:EE, BG2:EE, or IWDEE.~
 @9001 = ~This component may only be installed on BG2.~
 @9002 = ~This component is not compatible with your game.~
 @9003 = ~This component requires BG2: Throne of Bhaal's engine enhancements.~
