@@ -36,6 +36,7 @@ OUTER_SET is_tutu = 0
 OUTER_SET is_bgee = 0
 OUTER_SET is_bg2ee = 0
 OUTER_SET is_eet = 0
+OUTER_SET is_iwdee = 0
 
 ACTION_IF (GAME_IS ~tob~ AND NOT GAME_IS ~bgt~) BEGIN
   OUTER_SET is_bg2 = 1
@@ -55,11 +56,13 @@ END
 ELSE ACTION_IF (GAME_IS ~eet~) BEGIN
   OUTER_SET is_eet = 1
 END
-
+ELSE ACTION_IF (GAME_IS ~iwdee~) BEGIN
+  OUTER_SET is_iwdee = 1
+END
 
 // Install items by looping through our array
 COPY - ~item_rev/components/main/items.2da~ ~item_rev/components/main~
-  READ_2DA_ENTRIES_NOW ~r2en_items~ 17
+  READ_2DA_ENTRIES_NOW ~r2en_items~ 18
   FOR (row = 0; row < r2en_items; row += 1) BEGIN
     READ_2DA_ENTRY_FORMER ~r2en_items~ row 0  id
     READ_2DA_ENTRY_FORMER ~r2en_items~ row 1  type
@@ -70,14 +73,15 @@ COPY - ~item_rev/components/main/items.2da~ ~item_rev/components/main~
     READ_2DA_ENTRY_FORMER ~r2en_items~ row 6  bgee
     READ_2DA_ENTRY_FORMER ~r2en_items~ row 7  bg2ee
     READ_2DA_ENTRY_FORMER ~r2en_items~ row 8  eet
-    READ_2DA_ENTRY_FORMER ~r2en_items~ row 9  name
-    READ_2DA_ENTRY_FORMER ~r2en_items~ row 10 id_name
-    READ_2DA_ENTRY_FORMER ~r2en_items~ row 11 desc
-    READ_2DA_ENTRY_FORMER ~r2en_items~ row 12 id_desc
-    READ_2DA_ENTRY_FORMER ~r2en_items~ row 13 tooltip1
-    READ_2DA_ENTRY_FORMER ~r2en_items~ row 14 tooltip2
-    READ_2DA_ENTRY_FORMER ~r2en_items~ row 15 tooltip3
-    READ_2DA_ENTRY_FORMER ~r2en_items~ row 16 restrictions
+    READ_2DA_ENTRY_FORMER ~r2en_items~ row 9  iwdee
+    READ_2DA_ENTRY_FORMER ~r2en_items~ row 10  name
+    READ_2DA_ENTRY_FORMER ~r2en_items~ row 11 id_name
+    READ_2DA_ENTRY_FORMER ~r2en_items~ row 12 desc
+    READ_2DA_ENTRY_FORMER ~r2en_items~ row 13 id_desc
+    READ_2DA_ENTRY_FORMER ~r2en_items~ row 14 tooltip1
+    READ_2DA_ENTRY_FORMER ~r2en_items~ row 15 tooltip2
+    READ_2DA_ENTRY_FORMER ~r2en_items~ row 16 tooltip3
+    READ_2DA_ENTRY_FORMER ~r2en_items~ row 17 restrictions
                                               
     // Figure out if the item should be installed and what filename it should have
     // Based on reading information from the column associated with the current platform
@@ -122,7 +126,13 @@ COPY - ~item_rev/components/main/items.2da~ ~item_rev/components/main~
         TEXT_SPRINT output ~%eet%~
       END
     END
-    
+    ELSE PATCH_IF (is_iwdee && NOT (~%iwdee%~ STRING_EQUAL ~0~)) BEGIN // If IWDEE column is 1, use itm column
+      SET install = 1
+      PATCH_IF (NOT (~%iwdee%~ STRING_EQUAL ~1~)) BEGIN
+        TEXT_SPRINT output ~%iwdee%~
+      END
+    END 
+ 
     // If the Cursed Items mod is installed and this item should not overwrite it, skip installing it
     PATCH_IF (comp_cursed && (~%restrictions%~ STRING_CONTAINS_REGEXP ~cursed~) == 0) BEGIN
       SET install = 0
