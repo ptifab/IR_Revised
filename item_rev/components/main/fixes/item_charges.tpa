@@ -20,6 +20,11 @@ COPY_EXISTING_REGEXP ~^.+\.cre$~ ~override~
       ~WAND18~   // Wand of Spell Striking
       ~WAND19~   // Wand of Cursing
       ~BDWAND01~ // Wand of Water Elemental Summoning (BGSOD)
+      ~WANDARM~  // Wand of Armory (IWDEE)
+      ~WANDCOR~  // Wand of Corrosion (IWDEE)
+      ~WANDFRE~  // Wand of Freezing Death (IWDEE)
+      ~WANDMIS~  // Pemby's Wand of Many Missiles (IWDEE)
+      ~WANDTRP~  // Wand of Trap Detection (IWDEE)
     BEGIN
       PATCH_IF (FILE_EXISTS_IN_GAME ~%item%.itm~) BEGIN
         GET_OFFSET_ARRAY itm_array CRE_V10_ITEMS
@@ -267,6 +272,11 @@ COPY_EXISTING_REGEXP ~^.+\.sto$~ ~override~
       ~WAND18~   // Wand of Spell Striking
       ~WAND19~   // Wand of Cursing
       ~BDWAND01~ // Wand of Water Elemental Summoning (BGSOD)
+      ~WANDARM~  // Wand of Armory (IWDEE)
+      ~WANDCOR~  // Wand of Corrosion (IWDEE)
+      ~WANDFRE~  // Wand of Freezing Death (IWDEE)
+      ~WANDMIS~  // Pemby's Wand of Many Missiles (IWDEE)
+      ~WANDTRP~  // Wand of Trap Detection (IWDEE)
     BEGIN
       PATCH_IF (FILE_EXISTS_IN_GAME ~%item%.itm~) BEGIN
         GET_OFFSET_ARRAY itm_array STO_V10_ITEMS_SOLD
@@ -514,6 +524,11 @@ COPY_EXISTING_REGEXP ~^.+\.are$~ ~override~
       ~WAND18~   // Wand of Spell Striking
       ~WAND19~   // Wand of Cursing
       ~BDWAND01~ // Wand of Water Elemental Summoning (BGSOD)
+      ~WANDARM~  // Wand of Armory (IWDEE)
+      ~WANDCOR~  // Wand of Corrosion (IWDEE)
+      ~WANDFRE~  // Wand of Freezing Death (IWDEE)
+      ~WANDMIS~  // Pemby's Wand of Many Missiles (IWDEE)
+      ~WANDTRP~  // Wand of Trap Detection (IWDEE)
     BEGIN
       PATCH_IF (FILE_EXISTS_IN_GAME ~%item%.itm~) BEGIN
         GET_OFFSET_ARRAY container_array ARE_V10_CONTAINERS
