@@ -539,6 +539,7 @@ END
 
 ACTION_IF comp_ir=1 BEGIN
 
+ACTION_IF (FILE_EXISTS_IN_GAME ~maevar.cre~) BEGIN
 COPY_EXISTING ar0203.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN // Amaunator Temple, Sewers
   LPF ADD_AREA_ITEM INT_VAR charges1=10 container_to_add_to=1 STR_VAR item_to_add=bolt08 END
 END BUT_ONLY
@@ -554,6 +555,7 @@ END BUT_ONLY
 COPY_EXISTING ar5204.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN // Yaga-Shura Temple, 2nd Floor
   LPF ADD_AREA_ITEM INT_VAR charges1=10 container_to_add_to=3 STR_VAR item_to_add=bolt08 END
 END BUT_ONLY
+END
 
 END
 
