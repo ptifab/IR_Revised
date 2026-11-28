@@ -10,7 +10,12 @@ END
 /* ---------------- Additional Content ---------------- */
 
 ACTION_IF sensible_lore BEGIN
+  ACTION_IF (GAME_IS ~tutu tutu_totsc bg2 tob bgt~) BEGIN
   COPY ~item_rev/components/main/lore.2da~ ~override~
+  END
+  ELSE BEGIN
+  COPY ~item_rev/components/main/lore_ee.2da~ ~override/lore.2da~
+  END
 END
 
 ACTION_IF ioun_stone_animations BEGIN
