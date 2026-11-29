@@ -18,8 +18,12 @@ END
 
 /////////////////////////////////////////////////////
 // Read tables
-
+ACTION_IF (GAME_IS ~iwdee~) BEGIN
+OUTER_SPRINT old_weapon_table ~item_rev/lib/iwd_weapon_stats.txt~
+END ELSE BEGIN
 OUTER_SPRINT old_weapon_table ~item_rev/lib/bg2_weapon_stats.txt~
+END
+
 OUTER_SPRINT new_weapon_table ~item_rev/lib/ir_weapon_stats.txt~
 LAM wc_table_read
 
