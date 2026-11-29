@@ -500,6 +500,7 @@ COPY_EXISTING ~dart02.itm~ ~override~
   END
   BUT_ONLY_IF_IT_CHANGES
 
+ACTION_IF (FILE_EXISTS_IN_GAME ~halb02.itm~) BEGIN
 COPY_EXISTING ~halb02.itm~ ~override/halb02_.itm~ // Halberd
 COPY_EXISTING ~halb02.itm~ ~override~
   PATCH_IF (SOURCE_SIZE > 0x71) BEGIN
@@ -516,6 +517,7 @@ COPY_EXISTING ~halb02.itm~ ~override~
     END
   END
   BUT_ONLY_IF_IT_CHANGES
+END
 
 COPY_EXISTING ~hamm02.itm~ ~override/hamm02_.itm~ // War Hammer
 COPY_EXISTING ~hamm02.itm~ ~override~
@@ -637,6 +639,7 @@ COPY_EXISTING ~sw1h08.itm~ ~override~
   END
   BUT_ONLY_IF_IT_CHANGES
 
+ACTION_IF (FILE_EXISTS_IN_GAME ~sw1h22.itm~) BEGIN
 COPY_EXISTING ~sw1h22.itm~ ~override/sw1h22_.itm~ // Scimitar
 COPY_EXISTING ~sw1h22.itm~ ~override~
   PATCH_IF (SOURCE_SIZE > 0x71) BEGIN
@@ -653,6 +656,7 @@ COPY_EXISTING ~sw1h22.itm~ ~override~
     END
   END
   BUT_ONLY_IF_IT_CHANGES
+END
 
 /* COPY_EXISTING ~sw1h44.itm~ ~override~ // Katana
   PATCH_IF (SOURCE_SIZE > 0x71) BEGIN
