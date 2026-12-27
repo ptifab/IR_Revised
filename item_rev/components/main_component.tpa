@@ -159,6 +159,9 @@ COPY - ~item_rev/components/main/items.2da~ ~item_rev/components/main~
       
       INNER_ACTION BEGIN
         // Copy item and set name and description
+		// IWDEE patching
+		ACTION_IF (FILE_EXISTS ~item_rev/itm/%itm%.itm~) BEGIN
+		// IWDEE patching
         COPY ~item_rev/itm/%itm%.itm~ ~override/%output%.itm~
           PATCH_IF (IS_AN_INT ~%rname%~) BEGIN
             WRITE_LONG NAME1 rname
@@ -189,6 +192,9 @@ COPY - ~item_rev/components/main/items.2da~ ~item_rev/components/main~
         ACTION_IF (FILE_EXISTS ~item_rev/components/main/item_content/%id%.tpa~) BEGIN
           OUTER_TEXT_SPRINT EVAL ~%id%~ ~%output%~ // Assign the filename to a variable named the same as the item ID
           INCLUDE ~item_rev/components/main/item_content/%id%.tpa~
+		// IWDEE patching
+		END
+		// IWDEE patching
         END
       END
     END

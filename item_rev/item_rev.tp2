@@ -19,15 +19,15 @@ ALWAYS
     LAF HANDLE_CHARSETS INT_VAR infer_charset = 1 STR_VAR tra_path = EVAL ~item_rev/languages~ noconvert_array = cdnoconvert reload_array = cdreload END
   END
 
-  ACTION_IF (GAME_IS ~tutu tutu_totsc bg2 tob bgt bgee bg2ee eet~) BEGIN
+  ACTION_IF (GAME_IS ~tutu tutu_totsc bg2 tob bgt bgee bg2ee eet iwdee~) BEGIN
     LOAD_TRA ~item_rev/languages/english/item_descriptions.tra~
     LOAD_TRA ~item_rev/languages/english/potion_descriptions.tra~
     LOAD_TRA ~item_rev/languages/english/item_upgrades.tra~
     LOAD_TRA ~item_rev/languages/english/description_updates.tra~
-    ACTION_IF (GAME_IS ~bgee bg2ee eet~ AND NOT GAME_IS ~tutu tutu_totsc bg2 tob bgt~) BEGIN
+    ACTION_IF (GAME_IS ~bgee bg2ee eet iwdee~ AND NOT GAME_IS ~tutu tutu_totsc bg2 tob bgt~) BEGIN
       LOAD_TRA ~item_rev/languages/english/enhanced_editions.tra~
     END
-    ACTION_IF (item_description_style=0 AND (GAME_IS ~bgee bg2ee eet~ AND NOT GAME_IS ~tutu tutu_totsc bg2 tob bgt~)) OR item_description_style=2 BEGIN
+    ACTION_IF (item_description_style=0 AND (GAME_IS ~bgee bg2ee eet iwdee~ AND NOT GAME_IS ~tutu tutu_totsc bg2 tob bgt~)) OR item_description_style=2 BEGIN
       LOAD_TRA ~item_rev/languages/english/item_descriptions_ee.tra~
       LOAD_TRA ~item_rev/languages/english/potion_descriptions_ee.tra~
       LOAD_TRA ~item_rev/languages/english/description_updates_ee.tra~
@@ -54,7 +54,7 @@ LANGUAGE ~English~
 
 BEGIN @1
 DESIGNATED 0
-REQUIRE_PREDICATE (GAME_IS ~tob bgt tutu tutu_totsc bgee bg2ee eet~) @9000
+REQUIRE_PREDICATE (GAME_IS ~tob bgt tutu tutu_totsc bgee bg2ee eet iwdee~) @9000
 
 ACTION_IF install_tobex && (ENGINE_IS ~tob~) BEGIN
   OUTER_SPRINT ~TOBEX_MOD_DIRECTORY~ ~item_rev~
@@ -70,9 +70,9 @@ INCLUDE ~item_rev/components/main_component.tpa~
 
 BEGIN @33
 DESIGNATED 1030
-REQUIRE_PREDICATE (GAME_IS ~tob bgt bgee bg2ee eet~) @9002
+REQUIRE_PREDICATE (GAME_IS ~tob bgt bgee bg2ee eet iwdee~) @9002
 
-ACTION_IF (GAME_IS ~tob bgt bg2ee eet~) BEGIN
+ACTION_IF (GAME_IS ~tob bgt bg2ee eet iwdee~) BEGIN
   LOAD_TRA ~item_rev/languages/english/store_revisions.tra~
   LOAD_TRA ~item_rev/languages/%LANGUAGE%/store_revisions.tra~
   INCLUDE ~item_rev/components/store_revisions.tpa~
@@ -106,7 +106,7 @@ END
 BEGIN @10
 DESIGNATED 1040
 SUBCOMPONENT @29
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob totsc bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob totsc bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 OUTER_SET armor_movement_penalty = 1
 
@@ -135,7 +135,7 @@ INCLUDE ~item_rev/components/revised_armor.tpa~
 BEGIN @3
 DESIGNATED 2
 SUBCOMPONENT @4
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 OUTER_SET option = armor_free_casting ? 4 : 1
 
@@ -148,7 +148,8 @@ INCLUDE ~item_rev/components/spellcasting_armor.tpa~
 
 BEGIN @5
 DESIGNATED 3
-SUBCOMPONENT @4 (ENGINE_IS ~soa tob totsc bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) // Incompatible with BG1 without TotSC
+SUBCOMPONENT @4 
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob totsc bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002 // Incompatible with BG1 without TotSC
 // REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002 // Implicit
 
 OUTER_SET option = armor_free_casting ? 4 : armor_casting_speed_clerics ? 3 : 2
@@ -168,7 +169,7 @@ INCLUDE ~item_rev/components/spellcasting_armor.tpa~
 BEGIN @43
 DESIGNATED 9
 SUBCOMPONENT @12
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 OUTER_SET option = 1
 LOAD_TRA ~item_rev/languages/english/multiclasses.tra~
@@ -195,7 +196,7 @@ INCLUDE ~item_rev/components/thieving_armor.tpa~
 
 BEGIN @13
 DESIGNATED 10
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 INCLUDE ~item_rev/components/revised_shields.tpa~
 
@@ -206,7 +207,7 @@ INCLUDE ~item_rev/components/revised_shields.tpa~
 
 BEGIN @20
 DESIGNATED 17
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 REQUIRE_PREDICATE (NOT FILE_EXISTS_IN_GAME ~cdt02160.g3~
                 && NOT FILE_EXISTS_IN_GAME ~cdt02161.g3~
                 && NOT FILE_EXISTS_IN_GAME ~cdt02162.g3~) @9005
@@ -225,7 +226,7 @@ INCLUDE ~item_rev/components/weapon_changes.tpa~
 
 BEGIN @32
 DESIGNATED 1080
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 INCLUDE ~item_rev/components/enchantment_speed_factor.tpa~
 
@@ -236,7 +237,7 @@ INCLUDE ~item_rev/components/enchantment_speed_factor.tpa~
 
 BEGIN @14
 DESIGNATED 11
-REQUIRE_PREDICATE (ENGINE_IS ~tob bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~tob bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 INCLUDE ~item_rev/components/dual_wielding.tpa~
 
@@ -251,7 +252,7 @@ INCLUDE ~item_rev/components/dual_wielding.tpa~
 BEGIN @21
 DESIGNATED 18
 SUBCOMPONENT @22
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 REQUIRE_PREDICATE (NOT MOD_IS_INSTALLED ~setup-d0tweak.tp2~ ~18~) @9004
 
 OUTER_SET option = 1
@@ -300,7 +301,7 @@ INCLUDE ~item_rev/components/critical_hits.tpa~
 
 BEGIN @15
 DESIGNATED 12
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 INCLUDE ~item_rev/components/items_of_protection.tpa~
 
@@ -315,7 +316,7 @@ INCLUDE ~item_rev/components/items_of_protection.tpa~
 BEGIN @39
 DESIGNATED 1090
 SUBCOMPONENT @17
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 OUTER_SET option = 1
 LOAD_TRA ~item_rev/languages/english/multiclasses.tra~
@@ -398,7 +399,7 @@ INCLUDE ~item_rev/components/multiclass_divine.tpa~
 BEGIN @18
 DESIGNATED 15
 SUBCOMPONENT @38
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 OUTER_SET option = 1
 INCLUDE ~item_rev/components/druid_usability.tpa~
@@ -421,7 +422,7 @@ INCLUDE ~item_rev/components/druid_usability.tpa~
 
 BEGIN @30
 DESIGNATED 1060
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bgee bg2ee~ || ENGINE_IS ~iwdee~) @9002
 
 INCLUDE ~item_rev/components/kensai_use_bracers.tpa~
 
@@ -432,7 +433,7 @@ INCLUDE ~item_rev/components/kensai_use_bracers.tpa~
 
 BEGIN @31
 DESIGNATED 1070
-REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ /* || ENGINE_IS ~iwdee~ */) @9002
+REQUIRE_PREDICATE (ENGINE_IS ~soa tob bg1 totsc bgee bg2ee~ || ENGINE_IS ~iwdee~ ) @9002
 
 INCLUDE ~item_rev/components/wands.tpa~
 

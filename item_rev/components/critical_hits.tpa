@@ -18,7 +18,7 @@ DEFINE_PATCH_MACRO ~revised_crit_aversion~ BEGIN
   
   PATCH_IF 
         item_description_style == 0
-    && !GAME_IS ~bgee bg2ee eet~
+    && !GAME_IS ~bgee bg2ee eet iwdee~
     ||  item_description_style == 1
   BEGIN // non EE
   

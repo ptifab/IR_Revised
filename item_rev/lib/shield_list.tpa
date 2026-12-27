@@ -260,7 +260,7 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY shield BEGIN
   ~ucmgsh02~ => 3 // Drow Shield +3
   ~wqxsh1~   => 3 // Golem's Heart
   ~x#ajshld~ => 3
-  
+
 // Large Shields
 
 // Original
@@ -394,6 +394,20 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY shield BEGIN
 // Loretakers
  ~AC#FPSH1~ => 2 // Dawn Shield 
 
+// IWDEE
+  ~argent~ => 3 	// The Argent Shield +2
+  ~beetshld~ => 4 	// Rhino Beetle Shield
+  ~cdmyst~ => 4		// Mystery of the Dead +3
+  ~cdstout~ => 2	// Stoutward +1
+  ~dntshd1~ => 3	// Sundered Shield of Tiernon +1
+  ~dntshd2~ => 3	// Sundered Shield of Tiernon +2
+//  ~mystery~ => 4    // Mystery of the Dead +3
+  ~nymshld~ => 4 	// Nym's Rhino Beetle Shield +2
+  ~shldbch~ => 3	// The Bitch Queen's Envoy +2
+  ~shldred~ => 3	// The Red Knight's Shield +3
+  ~shshld~ => 4		// Shield of the Hand
+  ~stout~ => 2		// Stoutward +1
+//  ~waukeen~ => 3	// Waukeen's Defender +2
 END
 
 
@@ -404,6 +418,14 @@ ACTION_IF MOD_IS_INSTALLED ~item_rev/item_rev.tp2~ 0 BEGIN
 OUTER_SET $shield("shld24")   = 1 // 
 
 END
+
+// IWDEE
+ACTION_IF (GAME_IS ~iwdee~) BEGIN
+
+OUTER_SET $shield("waukeen")   = 3 // Waukeen's Defender +2
+
+END
+// IWDEE
 
 ACTION_PHP_EACH shield AS i => r BEGIN
   ACTION_TO_UPPER i

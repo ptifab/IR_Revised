@@ -19,7 +19,7 @@ Elven:
  non-elven = 0
  elven     = 1
 
-Theiving:
+Thieving:
  no  = 0
  yes = 1
 
@@ -400,7 +400,7 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY armor BEGIN
 ~macmle01~ => 1   // Woodland Armor
 ~macmle02~ => 2   // Studded Leather "The Coming Storm"
 ~maforg07~ => 4   // Improved Chainmail +3
-~maillif~  => 4   // Mail of Life
+//~maillif~  => 4   // Mail of Life
 ~mapla001~ => 6   // Duragons Plate +4
 ~maplat02~ => 15  // Dwarven Mithril Plate
 ~mau006~   => 36  // Mark of the Magus
@@ -515,7 +515,7 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY armor BEGIN
 ~soularm2~ => 7   // Soul Armor +2
 ~soularm3~ => 7   // Soul Armor +3
 ~soularmr~ => 7   // Soul Armor +2
-~swanarm~  => 6   // Black Swan Armor
+//~swanarm~  => 6   // Black Swan Armor
 ~tg#bsp2~  => 2   // Studded Leather Armor +2
 ~tg#gwer~  => 0   // ????????
 ~tg#spi2~  => 0   // ????????
@@ -717,6 +717,29 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY armor BEGIN
  // Gorgon
  ~h_leat01~ => 2 // Isla Darkcloak's Shadowweave Armor 
 
+// IWDEE
+ ~armpen~ => 2 // Armor of Penance +5
+// ~blood~ => 6	// Bathed-In-Blood +4
+ ~cdharmor~ => 3 // Yeti Hide Armor +1
+ ~cdscale~ => 21 // White Dragon Scale
+// ~chainbm~ => 4 // Baleful Mail +2
+ ~dragarm~ => 4 // Black Dragon Scale
+ ~elfchan~ => 36 // Elven Chain Mail of the Hand +3
+// ~glory~ => 6	// The Glory of Suffering +6
+ ~swanarm~ => 46 // Black Swan Armor +2
+ ~kaychai~ => 36 // Kaylessa's Armor +3
+// ~king~ =>  22 // Winter King's Plate
+ ~maillif~ => 58 // chain (4) + adamant (meteoric = adamantite: 3 * 8 = 24) + elven (32)
+ ~ogien~ => 4 // Ogien's Scale +4
+ ~ohfullp~ => 7 // Full Plate Mail (IWDEE duplicate)
+ ~shark~ => 1 // Shark Skin Armor
+ ~shark2~ => 2 // Shark Skin and Coral Armor
+ ~shark3~ => 5 // Coral Plate Armor
+ ~shplate~ => 5 // Shadowed Plate +3
+ ~umhulk~ => 5 // Umber Hulk Plate
+ ~vexed~ => 6 // Vexed Armor
+ ~vexed2~ => 6 // Vexed Armor
+ ~vexed3~ => 6 // Vexed Armor
 
 /////////////////////////////////////////////////
 //                                             //
@@ -929,6 +952,10 @@ OUTER_SET $armor("leat19")   = 3  // Shadow Dragon Scale
 OUTER_SET $armor("leat23")   = 3  // Trollhide +4
 OUTER_SET $armor("leat24")   = 1  // Grandmaster's Armor +5
 OUTER_SET $armor("plat17")   = 7  // Casiel's Soul
+
+  ACTION_IF (GAME_IS ~iwdee~) BEGIN
+  OUTER_SET $armor("dragarm")   = 3  // Black Dragon Scale
+  END
 
 END
 

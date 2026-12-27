@@ -62,7 +62,7 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY wand BEGIN
   wand08   => 9  // Wand of Sleep
   wand09   => 9  // Wand of Polymorphing
   wand10   => 9  // Wand of Monster Summoning
-  wand12   => 10 // Rod of Wonder
+  wand12   => 10 // Rod of Wonder / IWDEE: Wand of Magic Missile #2
   wand13   => 10 // Wand of Cloudkill
   wand14   => 9  // Web Sack
   wand15   => 10 // Rod of the Apprenti
@@ -74,6 +74,12 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY wand BEGIN
   o#llwa   => 10 // From Sellswords
   bgwand12 => 9  // from BGT
   wand12_  => 9  // from EET
+//IWDEE
+  wandarm => 9   // Wand of Armory
+  wandcor => 9   // Wand of Corrosion
+  wandfre => 9   // Wand of Freezing Death
+  wandmis => 9   // Pemby's Wand of Many Missiles
+  wandtrp => 9   // Wand of Trap Detection
 END
 
 ACTION_PHP_EACH wand AS ind => res BEGIN
@@ -86,6 +92,7 @@ ACTION_PHP_EACH wand AS ind => res BEGIN
   END BUT_ONLY END
 END
 
+ACTION_IF NOT(GAME_IS ~iwdee~) BEGIN
 COPY_EXISTING ttwand.itm override
               wand11.itm override
 PATCH_IF SOURCE_SIZE>0x71 BEGIN
@@ -93,4 +100,5 @@ PATCH_IF SOURCE_SIZE>0x71 BEGIN
   WRITE_BYTE 0x2e 10 // WIS req
   SPRINT text_update wand_of_heaven
   LPM update_item_descriptions
+END
 END

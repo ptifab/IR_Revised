@@ -2695,23 +2695,25 @@ END BUT_ONLY IF_EXISTS
 COPY_EXISTING bshop02.cre override LPF FJ_CRE_VALIDITY RET valid=valid END PATCH_IF valid BEGIN
   READ_ASCII 0x248 bridge_scripts (40)
   READ_ASCII 0x2cc bridge_dialog (8)
-END
+END BUT_ONLY IF_EXISTS
 
 COPY_EXISTING dshop01.cre override LPF FJ_CRE_VALIDITY RET valid=valid END PATCH_IF valid BEGIN
   READ_ASCII 0x248 docks_scripts (40)
   READ_ASCII 0x2cc docks_dialog (8)
   WRITE_ASCIIE 0x248 ~%bridge_scripts%~ (40)
   WRITE_ASCIIE 0x2cc ~%bridge_dialog%~ (8)
-END
+END BUT_ONLY IF_EXISTS
 
 COPY_EXISTING bshop02.cre override LPF FJ_CRE_VALIDITY RET valid=valid END PATCH_IF valid BEGIN
   WRITE_ASCIIE 0x248 ~%docks_scripts%~ (40)
   WRITE_ASCIIE 0x2cc ~%docks_dialog%~ (8)
   SAY NAME1 @200104
   SAY NAME2 @200104
-END
+END BUT_ONLY IF_EXISTS
 
+ACTION_IF !(GAME_IS ~iwdee~) BEGIN
 STRING_SET 22407 @200105
+END
 
 COPY_EXISTING ar0500.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN
   CLEAR_ARRAY actor GET_OFFSET_ARRAY actor 0x54 4 0x58 2 0 0 0x110
@@ -2722,7 +2724,7 @@ COPY_EXISTING ar0500.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN
       WRITE_LONG  res+0x30 0x5303
     END
   END
-END
+END BUT_ONLY IF_EXISTS
 
 COPY_EXISTING ar0300.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN
   CLEAR_ARRAY actor GET_OFFSET_ARRAY actor 0x54 4 0x58 2 0 0 0x110
@@ -2733,7 +2735,7 @@ COPY_EXISTING ar0300.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN
       WRITE_LONG  res+0x30 0x6011
     END
   END
-END
+END BUT_ONLY IF_EXISTS
 
 //////////////////////////
 
@@ -3863,7 +3865,7 @@ COPY_EXISTING - ar0703.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN
       wilmat=1
     END
   END
-END
+END BUT_ONLY IF_EXISTS
 COPY_EXISTING ar0408.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN
   CLEAR_ARRAY actor GET_OFFSET_ARRAY actor 0x54 4 0x58 2 0 0 0x110
   PHP_EACH actor AS ind => res BEGIN
@@ -4071,7 +4073,7 @@ END BUT_ONLY IF_EXISTS
 
 // 100% stock overwrite
 
-ACTION_IF comp_ir=1 BEGIN // Replace Lawgiver and Plate Mail reward from Copper Coronet slaver quest with Katana +1 and Full Plate Mail
+ACTION_IF comp_ir=1 && !(GAME_IS ~iwdee~) BEGIN // Replace Lawgiver and Plate Mail reward from Copper Coronet slaver quest with Katana +1 and Full Plate Mail
   COPY_EXISTING lehtin.dlg override
                 hendak.dlg override
     DECOMPILE_DLG_TO_D
@@ -4217,11 +4219,12 @@ END BUT_ONLY IF_EXISTS
 // Temple District, Lathander
 
 // 100% stock overwrite
-
+ACTION_IF !(GAME_IS ~iwdee~) BEGIN
 COPY_EXISTING blpool.bcs override // Replace Mace of Disruption Bodhi's pool of blood with Vampire's Revenge
   DECOMPILE_BCS_TO_BAF
     REPLACE_TEXTUALLY CASE_INSENSITIVE ~GiveItemCreate("blun12"~ ~GiveItemCreate("SW1H19"~
   COMPILE_BAF_TO_BCS
+END
 
 COPY_EXISTING temlath.sto override PATCH_IF SOURCE_SIZE>0x9b BEGIN
   LPF buy END
@@ -5027,7 +5030,7 @@ COPY_EXISTING crobar01.sto override PATCH_IF SOURCE_SIZE>0x9b BEGIN
   LPF items_to_order END
   // LPF buy INT_VAR weap=1 armor=1 rang=1 magic=1 potn=1 jewel=1 misc=1 END
 
-END BUT_ONLY IF_EXISTS IF_EXISTS
+END BUT_ONLY IF_EXISTS
 
 /////////////////////////////////
 
@@ -5039,7 +5042,7 @@ COPY_EXISTING uhinn01.sto override PATCH_IF SOURCE_SIZE>0x9b BEGIN
   LPF items_to_order END
   // LPF buy INT_VAR weap=1 armor=1 rang=1 magic=1 potn=1 jewel=1 misc=1 END
 
-END BUT_ONLY IF_EXISTS IF_EXISTS
+END BUT_ONLY IF_EXISTS
 
 //////////////////////
 
@@ -5050,7 +5053,7 @@ END BUT_ONLY IF_EXISTS IF_EXISTS
 COPY_EXISTING ppinn01.sto override PATCH_IF SOURCE_SIZE>0x9b BEGIN
   LPF items_to_order END
 
-END BUT_ONLY IF_EXISTS IF_EXISTS
+END BUT_ONLY IF_EXISTS
 
 ////////////
 // Fences //
@@ -5919,11 +5922,13 @@ COPY_EXISTING ar0406.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN // Take Glove
   LPF DELETE_AREA_ITEM STR_VAR item_to_delete=brac17 END
 END BUT_ONLY IF_EXISTS
 
+ACTION_IF !(GAME_IS ~iwdee~) BEGIN
 COPY_EXISTING udsilver.dlg override // Replace Necaradan's Crossbow Adalon quest reward with Ring of Air Control
   DECOMPILE_DLG_TO_D
     REPLACE_TEXTUALLY CASE_INSENSITIVE ~GiveItemCreate("xbow10"~
 ~GiveItemCreate("ring28"~
   COMPILE_D_TO_DLG
+END
 
 COPY_EXISTING bmthief.sto override PATCH_IF SOURCE_SIZE>0x9b BEGIN
   LPF buy INT_VAR weap=1 armor=1 rang=1 magic=1 potn=1 jewel=1 misc=1 END
@@ -6286,7 +6291,7 @@ COPY_EXISTING ar0702.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN
     INT_VAR fj_delete_mode = index
     STR_VAR fj_structure_type = actor
   END
-END
+END BUT_ONLY IF_EXISTS
 
 COPY_EXISTING ar0900.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN
   WRITE_SHORT 0x58 SHORT_AT 0x58+1
@@ -6307,7 +6312,7 @@ COPY_EXISTING ar0900.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN
       WRITE_LONG off LONG_AT off+0x110
     END
   END
-END
+END BUT_ONLY IF_EXISTS
 
 COPY_EXISTING scroll01.dlg override
   DECOMPILE_DLG_TO_D
@@ -6315,9 +6320,11 @@ COPY_EXISTING scroll01.dlg override
   COMPILE_D_TO_DLG
 BUT_ONLY IF_EXISTS
 
+ACTION_IF !(GAME_IS ~iwdee~) BEGIN
 STRING_SET 46479 @200101
 STRING_SET 46481 @200102
 STRING_SET 46520 @200103
+END
 
 COPY_EXISTING scrolls.sto override PATCH_IF SOURCE_SIZE>0x9b BEGIN
   LPF buy INT_VAR magic=1 END
@@ -10341,7 +10348,7 @@ END BUT_ONLY IF_EXISTS
 // Order of the Radiant Heart
 //
 // Only for members, paladin PCs with >16 reputation, or good/neutral-aligned PCs with 20 reputation
-
+ACTION_IF !(GAME_IS ~iwdee~) BEGIN
 <<<<<<<<ag#inlined/hprelate.d
 APPEND hprelate
 
@@ -10421,6 +10428,7 @@ END
 COMPILE ~ag#inlined/hprelate.d~
 
 
+
 <<<<<<<<ag#dummy
 >>>>>>>>
 COPY ag#dummy ~override/ag#ir01.sto~
@@ -10431,6 +10439,8 @@ WRITE_LONG 0x2c 0x9c
 WRITE_LONG 0x34 0x9c
 WRITE_LONG 0x4c 0x9c
 WRITE_LONG 0x70 0x9c
+
+END
 
 COPY_EXISTING ar0205.are override PATCH_IF SOURCE_SIZE>0x11c BEGIN // Take Wyrmcleaver from Unseeing Eye lair
   LPF DELETE_AREA_ITEM STR_VAR item_to_delete=halb04 END

@@ -466,3 +466,238 @@ Weight: 1
 Usable By:
  Bard
  Thief~
+
+//							\\
+//			IWDEE			\\
+//							\\
+@3102 = ~Mummy's Tea~
+@3103 = ~Priests of Horus-Re in far off Mulhorand were the first to create this life-saving potion. A foul-smelling brew, it is made by boiling used mummy wrappings along with naturally desiccated animal remains. The resulting tea, when consumed, will cure the user of blindness, deafness and all diseases. The effect is instantaneous and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Usable By:
+ All~
+
+@3104 = ~Flaming Oil~
+@3105 = ~Inside of this glass pot is an expensive mixture of oil and other chemicals. Flaming oil is sometimes difficult to use because it takes a long time for the user to properly throw it. Adventurers often carry oil with them to deal with trolls in the unfortunate event that they are encountered. This potion can be thrown at a target up to 20 feet, spreading flaming oil over everything within a 5-ft. radius, dealing 2d8 fire damage, though a save vs. breath will reduce the damage by half. The effect is instantaneous and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 0
+Usable By:
+ All~
+
+@3106 = ~Oil of Second Chances~
+@3107 = ~Priests of Tymora produce this unique type of oil in abundance, but often sell it so quickly that adventurers become furious when they cannot procure it. Priests of other faiths often keep such potions in reserve if they cannot use their magic to remove a curse. Enemies of the Tymoran faith, such as the ill-willed Beshabans, are searching for a way to make a similar potion that compounds the effects of a magical curse. When this potion is consumed, the user gains the immediate effect of a Remove Curse spell and the temporarily effects of a Bless and Luck spells. These effects lasts up to 6 rounds and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3108 = ~Berduskan Black Brew~
+@3109 = ~This dark drink was named after the merchants from Berdusk, who concocted this brew. Berduskan merchants were always in a hurry to complete their various deals and felt hampered by the effects of fatigue and the need to sleep. Upon drinking this brew, the effects of fatigue and weariness disappear as if the drinker has had a full night's sleep, letting <PRO_HIMHER> continue with whatever <PRO_HESHE> was doing. The effect is instantaneous and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3111 = ~Elven Wine~
+@3112 = ~Elven Healing Wine~
+@3113 = ~A bottle of elven wine.
+
+STATISTICS:
+
+Weight: 1~
+
+@3114 = ~This bottle of elven wine also has the properties of a healing potion. During one of the elven festivals, the priests of the Seldarine's Hand imbibed too much that day and accidentally added a barrel of elven wine to a mixture that was intended for healing potions. When consumed, this potion restores 2d8 hit points to the user. The effect is instantaneous and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Usable By:
+ All~
+
+@3115 = ~Potion of Extra Healing~
+@3116 = ~When wholly consumed, this potion restores 18 Hit Points to the person. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Usable By:
+ All~
+
+@3117 = ~Philter of Purification~
+@3118 = ~This elven concoction, when consumed, will cure the user of blindness, deafness and all diseases. The effect is instantaneous and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3119 = ~Oil of Null Effect~
+@3120 = ~This potion is the result of derro savants meddling in magical unguents. When it is smeared over the body of a living creature, it will dispel all magical effects, including all curses, contingencies, and geas spells. The effect is instantaneous and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 0
+Not Usable By:
+ Wizard Slayer~
+
+@3121 = ~Vial of mysterious liquid~
+@3122 = ~This small, green vial contains a small quantity of an unidentifiable liquid. The thick and syrupy fluid seems to be somewhat congealed, yet is both colorless and odorless.
+
+STATISTICS:
+
+Weight: 0
+Not Usable By:
+ Wizard Slayer~
+
+@3123 = ~Potion of Clear Purpose~
+@3124 = ~Very few of these potions were ever manufactured, and the methods by which they were has been lost. Created during the times of Netheril for the upper echelons of the churches, these potions would strip one of fortitude for an increase in priestly abilities. This potion, when consumed, will permanently raise the user's Wisdom by 1 but lower their Constitution by 2. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3125 = ~Oil of the Serpent's Scales~
+@3126 = ~The creation of this useful oil is quite dangerous, involving the extraction of venom from five live ophidians and the removal of twenty or more scales from each of the same. The scales are left to soak in a mixture of venom, ground poppies, and a variety of other strange ingredients for a full month. At the end of this time, the scales are burned and rolled in another mixture of oils and powders until it takes on the consistency of thick butter. A variety of spells are then cast upon the mixture to give the oil its full powers. When used, the target's skin becomes tough, green, and scaly, gaining a +2 bonus to Armor Class for 6 rounds. While the oil is extremely useful, it takes a full round to adequately smear it over the recipient's body and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3127 = ~Spirit Essence~
+@3128 = ~This valuable potion is made by capturing and distilling the spirits of trolls. Normally only attempted by powerful necromancers and enchanters, the process results in a powerful healing potion able to instantly regenerate even severe wounds. When wholly consumed, this potion restores 25 Hit Points to the person. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3129 = ~Thrym Extract~
+@3130 = ~This thick liquid is harvested and distilled from the glands of dead polar worms. It is the substance that helps keep the huge creatures warm in the desolate North. Drinking the liquid straight from the creature's body is almost always fatal, so alchemists attempt to distill the substance until it is relatively safe to consume. Even in its current state, however, it can still be deadly. When consumed, the user must make a save vs. death or suffer 8d8 fire damage. If the save is successful, their Cold Resistance is set to 100% for 4 rounds. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3131 = ~Potion of Action Transference~
+@3132 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Charisma by 1 but lower their Dexterity by 1. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3133 = ~Potion of Resistance~
+@3134 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion.  This potion, when consumed, will permanently raise the user's Crushing resistance by 5%. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3135 = ~Potion of Greater Resistance~
+@3136 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Slashing and Piercing resistance by 5%. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3137 = ~Potion of Magical Resistance~
+@3138 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Magic resistance by 5%. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3139 = ~Potion of Constitution~
+@3140 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Constitution by 1. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3141 = ~Potion of Strength Transference~
+@3142 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Dexterity by 1 but lower their Strength by 1. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3143 = ~Potion of Arcane Absorption~
+@3144 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Magic resistance by 10%. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3145 = ~Potion of Life Transference~
+@3146 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Strength by 1 but lower their Constitution by 1. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3147 = ~Potion of Aura Enhancement~
+@3148 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Intelligence by 1 and their Magic resistance by 5%. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3149 = ~Potion of Dissipation~
+@3150 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Magic resistance by 15%. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3151 = ~Potion of Holy Transference~
+@3152 = ~Potions are typically found in ceramic, crystal, glass, or metal flasks or vials. Flasks or other containers generally contain enough fluid to provide one person with one complete dose to achieve the effects of the potion. This potion, when consumed, will permanently raise the user's Widsom by 2 but lower their Dexterity by 1. The effect is instantaneous, and the potion is destroyed in the process.
+
+STATISTICS:
+
+Weight: 1
+Not Usable By:
+ Wizard Slayer~
+
+@3153 = ~Bottle of Wine~
+@3154 = ~This is a local brand of wine made and used by the local residents of Easthaven. The actual ingredients are a mystery, but the liquid contained in the bottle has a slightly fishy smell to it.
+
+STATISTICS:
+
+Weight: 1
+Usable By:
+ All~

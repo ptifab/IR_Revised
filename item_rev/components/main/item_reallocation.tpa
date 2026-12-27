@@ -198,7 +198,7 @@ END
 // Move Malakar from Spellhold troll to Samia kensai
 // Place Silver Charm on Samia cleric
 
-ACTION_IF (FILE_EXISTS_IN_GAME ~pptroll1.cre~) BEGIN
+ACTION_IF (FILE_EXISTS_IN_GAME ~pptroll1.cre~) && (FILE_EXISTS_IN_GAME ~akae.cre~) BEGIN
   COPY_EXISTING pptroll1.cre override LPF FJ_CRE_VALIDITY RET valid=valid END PATCH_IF valid BEGIN
     REMOVE_CRE_ITEM sw1h45
   END BUT_ONLY
