@@ -972,39 +972,3 @@ END
 
 
 
-Mail (scale, "Thieving abilities not hindered")
-~I1CH001~  => 197 // Smoke Armor ("imposes no restrictions your actions.")
-
-END
-
-
-ACTION_IF MOD_IS_INSTALLED ~item_rev/item_rev.tp2~ 0 BEGIN
-
-OUTER_SET $armor("chan16")   = 164 // Bladesinger Chain +4
-OUTER_SET $armor("chan19")   = 164 // Aslyferund Elven Chain +5
-OUTER_SET $armor("leat08")   = 194 // Shadow Armor
-OUTER_SET $armor("leat13")   = 3  // Skin of the Ghoul +4
-OUTER_SET $armor("leat19")   = 3  // Shadow Dragon Scale
-OUTER_SET $armor("leat23")   = 3  // Trollhide +4
-OUTER_SET $armor("leat24")   = 1  // Grandmaster's Armor +5
-OUTER_SET $armor("plat17")   = 7  // Casiel's Soul
-
-  ACTION_IF (GAME_IS ~iwdee~) BEGIN
-  OUTER_SET $armor("dragarm")   = 3  // Black Dragon Scale
-  END
-
-END
-
-
-// WeiDU is now on my hate list as well - Yaro, 7/26
-ACTION_PHP_EACH armor AS i => r BEGIN
-  ACTION_TO_UPPER i
-  OUTER_SET $armor2("%i%") = r
-END
-
-
-
-
-
-
-
