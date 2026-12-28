@@ -400,7 +400,7 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY armor BEGIN
 ~macmle01~ => 1   // Woodland Armor
 ~macmle02~ => 2   // Studded Leather "The Coming Storm"
 ~maforg07~ => 4   // Improved Chainmail +3
-//~maillif~  => 4   // Mail of Life
+~maillif~  => 4   // Mail of Life
 ~mapla001~ => 6   // Duragons Plate +4
 ~maplat02~ => 15  // Dwarven Mithril Plate
 ~mau006~   => 36  // Mark of the Magus
@@ -515,7 +515,7 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY armor BEGIN
 ~soularm2~ => 7   // Soul Armor +2
 ~soularm3~ => 7   // Soul Armor +3
 ~soularmr~ => 7   // Soul Armor +2
-//~swanarm~  => 6   // Black Swan Armor
+~swanarm~  => 6   // Black Swan Armor
 ~tg#bsp2~  => 2   // Studded Leather Armor +2
 ~tg#gwer~  => 0   // ????????
 ~tg#spi2~  => 0   // ????????
@@ -726,10 +726,8 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY armor BEGIN
  ~dragarm~ => 4 // Black Dragon Scale
  ~elfchan~ => 36 // Elven Chain Mail of the Hand +3
 // ~glory~ => 6	// The Glory of Suffering +6
- ~swanarm~ => 46 // Black Swan Armor +2
  ~kaychai~ => 36 // Kaylessa's Armor +3
 // ~king~ =>  22 // Winter King's Plate
- ~maillif~ => 58 // chain (4) + adamant (meteoric = adamantite: 3 * 8 = 24) + elven (32)
  ~ogien~ => 4 // Ogien's Scale +4
  ~ohfullp~ => 7 // Full Plate Mail (IWDEE duplicate)
  ~shark~ => 1 // Shark Skin Armor
@@ -937,6 +935,44 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY armor BEGIN
 ~MOURNER~  => 5   // Mourner's Armor
 // Armor that allows casting, no thieving penalties
 ~DEPO203~  => 197 // Behir Scale Mail (scale, "Thieving abilities not hindered")
+~I1CH001~  => 197 // Smoke Armor ("imposes no restrictions your actions.")
+
+END
+
+
+ACTION_IF MOD_IS_INSTALLED ~item_rev/item_rev.tp2~ 0 BEGIN
+
+OUTER_SET $armor("chan16")   = 164 // Bladesinger Chain +4
+OUTER_SET $armor("chan19")   = 164 // Aslyferund Elven Chain +5
+OUTER_SET $armor("leat08")   = 194 // Shadow Armor
+OUTER_SET $armor("leat13")   = 3  // Skin of the Ghoul +4
+OUTER_SET $armor("leat19")   = 3  // Shadow Dragon Scale
+OUTER_SET $armor("leat23")   = 3  // Trollhide +4
+OUTER_SET $armor("leat24")   = 1  // Grandmaster's Armor +5
+OUTER_SET $armor("plat17")   = 7  // Casiel's Soul
+
+  ACTION_IF (GAME_IS ~iwdee~) BEGIN
+  OUTER_SET $armor("dragarm")   = 3  // Black Dragon Scale
+  OUTER_SET $armor("maillif")   = 58 // chain (4) + adamant (meteoric = adamantite: 3 * 8 = 24) + elven (32)
+  OUTER_SET $armor("swanarm")   = 46 // Black Swan Armor +2
+  END
+
+END
+
+
+// WeiDU is now on my hate list as well - Yaro, 7/26
+ACTION_PHP_EACH armor AS i => r BEGIN
+  ACTION_TO_UPPER i
+  OUTER_SET $armor2("%i%") = r
+END
+
+
+
+
+
+
+
+Mail (scale, "Thieving abilities not hindered")
 ~I1CH001~  => 197 // Smoke Armor ("imposes no restrictions your actions.")
 
 END
