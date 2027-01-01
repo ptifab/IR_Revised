@@ -1,0 +1,48 @@
+/////                                                  \\\\\
+///// bespoke immunity review                          \\\\\
+/////                                                  \\\\\
+
+OUTER_SET confusion_immunity = IDS_OF_SYMBOL (~splstate~ ~CONFUSION_IMMUNITY~)
+OUTER_SET death_immunity = IDS_OF_SYMBOL (~splstate~ ~DEATH_IMMUNITY~)
+OUTER_SET feeblemind_immunity = IDS_OF_SYMBOL (~splstate~ ~FEEBLEMIND_IMMUNITY~)
+OUTER_SET hold_immunity = IDS_OF_SYMBOL (~splstate~ ~HOLD_IMMUNITY~)
+OUTER_SET panic_immunity = IDS_OF_SYMBOL (~splstate~ ~PANIC_IMMUNITY~)
+OUTER_SET sleep_immunity = IDS_OF_SYMBOL (~splstate~ ~SLEEP_IMMUNITY~)
+OUTER_SET stun_immunity = IDS_OF_SYMBOL (~splstate~ ~STUN_IMMUNITY~)
+
+
+/////                                                  \\\\\
+///// subspell creation                                \\\\\
+/////                                                  \\\\\
+
+/////                                                  \\\\\
+///// blind                                            \\\\\
+/////                                                  \\\\\
+
+COPY_EXISTING ~adisease.itm~ ~override~ // Mummy's Tea - cures blind deafness disease
+
+  LPF ALTER_EFFECT INT_VAR match_opcode = 75 opcode = 146 parameter1 = 0 parameter2 = 2 STR_VAR resource = ~#curebld~ END               
+  LPF cd_apply_batch STR_VAR array_name = cd_cure_blind END
+  BUT_ONLY
+
+
+/////                                                  \\\\\
+///// deafness                                         \\\\\
+/////                                                  \\\\\
+
+COPY_EXISTING ~adisease.itm~ ~override~ // Mummy's Tea - cures blind deafness disease
+
+  LPF ALTER_EFFECT INT_VAR match_opcode = 81 opcode = 146 parameter1 = 0 parameter2 = 2 STR_VAR resource = ~#curedef~ END   
+  LPF cd_apply_batch STR_VAR array_name = cd_cure_deafness END
+  BUT_ONLY
+
+
+/////                                                  \\\\\
+///// disease                                          \\\\\
+/////                                                  \\\\\
+
+COPY_EXISTING ~adisease.itm~ ~override~ // Mummy's Tea - cures blind deafness disease
+
+  LPF ALTER_EFFECT INT_VAR match_opcode = 79 opcode = 146 parameter1 = 0 parameter2 = 2 STR_VAR resource = ~#curedis~ END   
+  LPF cd_apply_batch STR_VAR array_name = cd_cure_disease END
+  BUT_ONLY

@@ -2,6 +2,7 @@ INCLUDE ~item_rev/lib/compatibility.tpa~
 INCLUDE ~item_rev/lib/tooltip_macro.tpa~
 INCLUDE ~item_rev/lib/usability_description.tpa~
 INCLUDE ~item_rev/lib/strrefs.tpa~
+INCLUDE ~item_rev/lib/include_script.tph~
 
 ACTION_IF (GAME_IS ~tutu tutu_totsc bg2 tob bgt~) BEGIN
   INCLUDE ~item_rev/components/main/palette_compatibility.tph~
@@ -302,3 +303,8 @@ INCLUDE ~item_rev/components/main/dispellable_potions.tpa~
 
 /* ---------------- DavidW's itemdesc ---------------- */
 INCLUDE ~item_rev/components/itemdesc.tpa~
+
+/* ---------------- IWDEE eefixpack immunities ---------------- */
+LAF include_script STR_VAR script = ~item_rev/lib/cd_effect_batches_functions.tpa~ END         // function for effect batches
+LAF include_script STR_VAR script = ~item_rev/lib/cd_effect_batches_arrays_bg_bg2_iwd.tpa~ END // array definitions for effect batches
+LAF include_script STR_VAR script = ~item_rev/components/main/vfx_removal_iwd.tph~ END         // borrowed from eefixpack, restores eefixpack immunities behavior to iwdee items
